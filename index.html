@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mulheres ❤️</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(180deg,#141e30,#243b55);
+overflow:hidden;
+}
+
+/* estrelas */
+
+.estrela{
+position:absolute;
+width:2px;
+height:2px;
+background:white;
+opacity:0.8;
+}
+
+/* envelope */
+
+#envelope{
+text-align:center;
+color:white;
+cursor:pointer;
+}
+
+#icone{
+font-size:110px;
+transition:0.4s;
+}
+
+#icone:hover{
+transform:scale(1.2);
+}
+
+/* carta */
+
+#carta{
+display:none;
+background:white;
+padding:40px;
+border-radius:20px;
+max-width:600px;
+text-align:center;
+box-shadow:0 10px 40px rgba(0,0,0,0.4);
+animation:aparecer 1s;
+}
+
+#carta h1{
+color:#ff2e63;
+}
+
+#carta p{
+font-size:18px;
+line-height:1.6;
+color:#333;
+}
+
+.foto img{
+width:220px;
+border-radius:20px;
+margin-top:20px;
+box-shadow:0 5px 15px rgba(0,0,0,0.3);
+}
+
+.assinatura{
+margin-top:20px;
+font-size:20px;
+color:#ff2e63;
+font-weight:bold;
+}
+
+.contador{
+margin-top:15px;
+font-size:18px;
+color:#444;
+}
+
+/* animação */
+
+@keyframes aparecer{
+from{
+opacity:0;
+transform:scale(0.8);
+}
+to{
+opacity:1;
+transform:scale(1);
+}
+}
+
+/* corações */
+
+.coracao{
+position:absolute;
+font-size:22px;
+animation:subir 3s linear forwards;
+}
+
+@keyframes subir{
+from{
+opacity:1;
+}
+to{
+transform:translateY(-500px);
+opacity:0;
+}
+}
+
+/* rosas */
+
+.rosa{
+position:absolute;
+font-size:26px;
+animation:cair 6s linear infinite;
+}
+
+@keyframes cair{
+0%{transform:translateY(-10vh);}
+100%{transform:translateY(110vh);}
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="envelope" onclick="abrirCarta()">
+<div id="icone">💌</div>
+<p>Clique para abrir sua carta</p>
+</div>
+
+<div id="carta">
+
+<h1>Feliz Dia das Mulheres ❤️</h1>
+
+<p>
+Amorzinho, hoje é um dia especial,
+mas ao seu lado todos os dias são especiais
+porque tenho você na minha vida.
+</p>
+
+<p>
+Você é uma mulher incrível, linda,
+forte e cheia de luz.
+Seu sorriso ilumina meus dias
+e sua presença faz tudo ficar melhor mesmo quando agente tem as nossas dificuldades é diferenças.
+</p>
+
+<p>
+Sou muito feliz por compartilhar
+minha vida com você.
+</p>
+
+<div class="contador" id="contador"></div>
+
+<div class="foto">
+<img src="foto.jpg.jpeg">
+</div>
+
+<div class="assinatura">
+Com amor,<br>
+Seu Amorzinho ❤️
+</div>
+
+</div>
+
+<audio id="musica" loop>
+<source src="music.mp3.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+/* estrelas */
+
+for(let i=0;i<120;i++){
+
+let estrela=document.createElement("div")
+estrela.className="estrela"
+
+estrela.style.top=Math.random()*100+"%"
+estrela.style.left=Math.random()*100+"%"
+
+document.body.appendChild(estrela)
+
+}
+
+/* abrir carta */
+
+function abrirCarta(){
+
+document.getElementById("envelope").style.display="none"
+document.getElementById("carta").style.display="block"
+
+document.getElementById("musica").play()
+
+explosao()
+
+}
+
+/* explosão corações */
+
+function explosao(){
+
+for(let i=0;i<30;i++){
+
+let coracao=document.createElement("div")
+coracao.className="coracao"
+coracao.innerHTML="❤️"
+
+coracao.style.left=(window.innerWidth/2)+"px"
+coracao.style.top=(window.innerHeight/2)+"px"
+
+document.body.appendChild(coracao)
+
+coracao.style.transform=`translate(${Math.random()*600-300}px,${Math.random()*-600}px)`
+
+setTimeout(()=>{coracao.remove()},3000)
+
+}
+
+}
+
+/* chuva de rosas */
+
+function criarRosa(){
+
+let rosa=document.createElement("div")
+rosa.className="rosa"
+rosa.innerHTML="🌹"
+
+rosa.style.left=Math.random()*100+"vw"
+
+document.body.appendChild(rosa)
+
+setTimeout(()=>{rosa.remove()},6000)
+
+}
+
+setInterval(criarRosa,700)
+
+/* contador relacionamento */
+
+function atualizarContador(){
+
+let inicio=new Date("2025-01-02")
+let hoje=new Date()
+
+let diff=hoje-inicio
+
+let dias=Math.floor(diff/(1000*60*60*24))
+
+document.getElementById("contador").innerHTML=
+"Estamos juntos há ❤️ "+dias+" dias."
+
+}
+
+atualizarContador()
+
+</script>
+
+</body>
+</html>
